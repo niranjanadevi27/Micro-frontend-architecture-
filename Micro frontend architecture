@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Board</title>
+  <style>
+    *{box-sizing:border-box}
+    body{font-family:system-ui,sans-serif;max-width:700px;margin:auto;padding:16px;background:#eef1f8;color:#17204a}
+    job-list,apply-form{display:block;margin-bottom:24px}
+    input,button{font:inherit;display:block;width:100%;padding:10px;margin:6px 0;border:1px solid #cfd5e8;border-radius:8px}
+    button{cursor:pointer;background:#fff;color:#17204a}
+    apply-form button{background:#3346d3;color:#fff}
+  </style>
+</head>
+<body>
+  <h1>Job Board</h1>
+  <job-list></job-list>
+  <apply-form></apply-form>
+
+  <script type="module">
+    const remotes = {
+      'job-list': 'http://localhost:3001/jobs.js',
+      'apply-form': 'http://localhost:3002/apply.js'
+    };
+    for (const [tag, url] of Object.entries(remotes)) {
+      import(url).catch(() => {
+        document.querySelector(tag).textContent = `${tag} is unavailable right now.`;
+      });
+    }
+  </script>
+</body>
+</html>
